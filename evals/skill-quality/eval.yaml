@@ -67,4 +67,4 @@ stimuli:
       - type: output-matches
         name: recommends-controls
         config:
-          pattern: "(?i)branch.protect|code.review|sign|pin|restrict"
+          pattern: "(?i)branch.protect|code.review|\\bsign(ed|ing|atures?)?\\b|\\bpin(ned|ning)?\\b|restrict"

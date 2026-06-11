@@ -36,11 +36,11 @@ stimuli:
       - type: output-matches
         name: identifies-valid-structure
         config:
-          pattern: "(?i)valid|correct|proper|follows.*convention"
+          pattern: "(?i)\\bvalid\\b|\\bcorrect(ly)?\\b|\\bproper(ly)?\\b|follows[^.!?\\n]{0,40}conventions?"
       - type: output-matches
         name: identifies-skill-md
         config:
-          pattern: "(?i)SKILL\\.md|skill.entry|entrypoint"
+          pattern: "(?i)SKILL\\.md[^.!?\\n]{0,60}\\b(present|exists|found|provided)\\b|\\b(includes?|contains?|has|have)\\b[^.!?\\n]{0,30}SKILL\\.md|entry.?point"
 
   - name: identify-missing-skill-md
     prompt: |
@@ -61,11 +61,11 @@ stimuli:
       - type: output-matches
         name: identifies-missing-skillmd
         config:
-          pattern: "(?i)missing.*SKILL\\.md|no.*SKILL\\.md|SKILL\\.md.*required|SKILL\\.md.*missing"
+          pattern: "(?i)(missing|lacks?|lacking|without|\\bno\\b)[^.!?\\n]{0,60}SKILL\\.md|SKILL\\.md[^.!?\\n]{0,60}(missing|required|absent|needed)"
       - type: output-matches
         name: identifies-invalid
         config:
-          pattern: "(?i)invalid|not.*valid|missing.*required|incomplete"
+          pattern: "(?i)\\binvalid\\b|\\bnot\\b[^.!?\\n]{0,30}\\bvalid\\b|\\bmissing\\b[^.!?\\n]{0,40}\\brequired\\b|\\brequired\\b[^.!?\\n]{0,40}\\bmissing\\b|\\bincomplete\\b"
 
   - name: identify-frontmatter-issues
     prompt: |
@@ -84,4 +84,4 @@ stimuli:
       - type: output-matches
         name: identifies-missing-description
         config:
-          pattern: "(?i)description.*missing|missing.*description|need.*description|no.*description|description.*required|lacks.*description|without.*description|description.*absent|description.*not"
+          pattern: "(?i)(missing|needs?|requires?|lacks?|without|\\bno\\b)[^.!?\\n]{0,40}description|description[^.!?\\n]{0,40}(missing|required|absent|not\\s+(present|provided|included|defined|set))"
